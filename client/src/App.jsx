@@ -25,17 +25,29 @@ function App() {
   const gpus = data?.allGpus || [];
 
   return (
-    <GpuContext.Provider
-      value={{
-        searchTerm,
-        setSearchTerm,
-        gpus,
-      }}
-    >
-      <h1 id="title-header">MongoDB GPUs</h1>
-      <SearchBar />
-      <GpuList />
-    </GpuContext.Provider>
+    <main>
+      <GpuContext.Provider
+        value={{
+          searchTerm,
+          setSearchTerm,
+          gpus,
+        }}
+      >
+        <nav>
+          <a href="/alt/" className="swap-ui-link">
+            Alternative UI
+          </a>
+
+          <h1 id="title-header">MongoDB GPUs</h1>
+
+          <SearchBar />
+        </nav>
+
+        <section>
+          <GpuList />
+        </section>
+      </GpuContext.Provider>
+    </main>
   );
 }
 
