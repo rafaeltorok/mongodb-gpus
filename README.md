@@ -17,11 +17,11 @@ Node.js + Express + Apollo GraphQL app, to display a list of graphics cards and 
 
 **Standard frontend**
 
-<img src="./resources/img/mongodb-gpus-frontend.png" alt="MongoDB GPUs web UI" width="500"/>
+<img src="./resources/img/mongodb-gpus-main-ui.png" alt="MongoDB GPUs main UI" width="500"/>
 
 **Alternative frontend (built with Material UI)**
 
-<img src="./resources/img/mongodb-gpus-material-ui.png" alt="MongoDB GPUs alternative UI" width="400"/>
+<img src="./resources/img/mongodb-gpus-alt-ui.png" alt="MongoDB GPUs alternative UI" width="500"/>
 
 
 ## Docker
