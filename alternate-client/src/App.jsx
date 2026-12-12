@@ -21,15 +21,25 @@ function App() {
   if (error) return <h1>Error: {error}</h1>;
 
   return (
-    <>
-      <h1 id="title-header">MongoDB GPUs</h1>
-      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-      {data.gpus
-        .filter((gpu) => filterGpu(gpu))
-        .map((gpu) => {
-          return <Gpu key={gpu._id} gpu={gpu} />;
-        })}
-    </>
+    <main>
+      <nav>
+        <a href="/" className="swap-ui-link">
+          Main UI
+        </a>
+
+        <h1 id="title-header">MongoDB GPUs</h1>
+        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      </nav>
+      
+      <section>
+        {data.gpus
+          .filter((gpu) => filterGpu(gpu))
+          .map((gpu) => {
+            return <Gpu key={gpu._id} gpu={gpu} />;
+          })
+        }
+      </section>
+    </main>
   );
 }
 
