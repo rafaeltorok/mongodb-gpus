@@ -1,16 +1,19 @@
+@font-face {
+  font-family: "digital-dreamers";
+  src: url("./fonts/DigitalDreamers-jy99.ttf") format("truetype");
+}
+
 #root {
   position: relative;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
   text-align: center;
   font-family: "digital-dreamers", "sans-serif";
   font-size: 0.85rem;
 }
 
-@font-face {
-  font-family: "digital-dreamers";
-  src: url("./fonts/DigitalDreamers-jy99.ttf") format("truetype");
+main {
+  margin: 3rem auto;
 }
 
 .container {
@@ -160,11 +163,12 @@ button {
 }
 
 button:hover {
-  background-color: #151515;
+  background-color: #303030;
+  cursor: pointer;
 }
 
 button:active {
-  background-color: #303030;
+  background-color: #404040;
   color: #151515;
 }
 
@@ -179,4 +183,15 @@ button:active {
   max-width: 150px;
   padding: 0.25rem;
   font: inherit;
+}
+
+#load-more-button,
+#back-to-top-button {
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 1rem;
+}
+
+#load-more-button {
+  margin-bottom: 1.5rem;
 }
