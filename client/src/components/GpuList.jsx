@@ -2,25 +2,36 @@ import { useContext } from "react";
 import GpuTable from "./GpuTable/GpuTable";
 import GpuContext from "../GpuContext";
 
-export default function GpuList() {
-  const { gpus, searchTerm } = useContext(GpuContext);
+export default function GpuList({ handleNextGpuPage, totalPages }) {
+  const { paginatedGpus, currentIndex, searchTerm } = useContext(GpuContext);
 
-  const checkTerm = (text) => {
-    return text.toLowerCase().includes(searchTerm.trimStart().toLowerCase());
-  };
+  // No search results message
+  if (searchTerm && paginatedGpus.length === 0) {
+    return <h2>No GPUs were found</h2>;
+  }
 
   return (
     <div>
-      {gpus
-        .filter(
-          (gpu) =>
-            checkTerm(gpu.manufacturer) ||
-            checkTerm(gpu.gpuline) ||
-            checkTerm(gpu.model),
-        )
-        .map((gpu) => {
-          return <GpuTable gpu={gpu} key={gpu._id} />;
-        })}
+      {paginatedGpus.map((gpu) => {
+        return <GpuTable gpu={gpu} key={gpu._id} />;
+      })}
+
+      {currentIndex < totalPages && (
+        <button id="load-more-button" onClick={() => handleNextGpuPage()}>
+          Load more
+        </button>
+      )}
+
+      <button id="back-to-top-button" onClick={() => scrollToIndex()}>
+        Back to top
+      </button>
     </div>
   );
+}
+
+function scrollToIndex() {
+  const element = document.getElementById("title-header");
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth" });
+  }
 }
