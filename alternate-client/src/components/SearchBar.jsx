@@ -1,3 +1,6 @@
+// CSS styles
+import "../styles/SearchBar.css";
+
 export default function SearchBar({ searchTerm, setSearchTerm }) {
   return (
     <div>

@@ -12,7 +12,7 @@ import SearchBar from "./components/SearchBar";
 import GpuContext from "./GpuContext";
 
 // CSS styles
-import "./App.css";
+import "./styles/App.css";
 
 export default function App() {
   const { data, loading, error } = useQuery(ALL_GPUS);

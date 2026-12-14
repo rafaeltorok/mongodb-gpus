@@ -9,6 +9,9 @@ import DivisionHeader from "./DivisionHeader";
 import Row from "./Row";
 import EditableRow from "./EditableRow";
 
+// CSS styles
+import "../../styles/GpuTable.css";
+
 export default function GpuTable({ gpu }) {
   const [calculateMode, setCalculateMode] = useState(false);
   const [gpuData, setGpuData] = useState({ ...gpu });

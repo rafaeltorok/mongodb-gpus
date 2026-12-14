@@ -1,0 +1,76 @@
+.gpu-table {
+  max-width: 500px;
+  margin-bottom: 2rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: rgba(
+    0,
+    0,
+    0,
+    0.85
+  ); /* Optional: dark background for contrast */
+
+  @media only screen and (hover: none) and (pointer: coarse) {
+    max-width: 90%; /* Ensures labels take full width */
+    margin-bottom: 2rem;
+  }
+}
+
+.gpu-table td,
+.gpu-table th {
+  color: white;
+  border-color: rgba(
+    68,
+    68,
+    68,
+    0.25
+  ); /* Optional: adjust border for dark mode */
+}
+
+.main-table-header {
+  background-color: rgba(34, 34, 34, 0.3);
+  text-align: center;
+  font-weight: bold;
+  font-size: 2rem;
+  color: "white";
+}
+
+.main-table-header,
+.table-header {
+  text-align: center;
+  font-weight: bold;
+}
+
+.table-header {
+  background-color: rgba(34, 34, 34, 0.5);
+  text-decoration: underline;
+}
+
+.table-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-input-field {
+  font: inherit;
+  width: 75%;
+  padding: 0.25rem;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.nvidia thead th,
+.nvidia td {
+  color: #76b900;
+}
+
+.amd thead th,
+.amd td {
+  color: red;
+}
+
+.intel thead th,
+.intel td {
+  color: #0068b5;
+}
