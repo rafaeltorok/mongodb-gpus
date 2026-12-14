@@ -18,6 +18,9 @@ import GpuRow from "./GpuRow";
 import GpuDivision from "./GpuDivision";
 import EditableRow from "./EditableRow";
 
+// CSS styles
+import "../styles/Gpu.css";
+
 export default function Gpu({ gpu }) {
   const [calculateMode, setCalculateMode] = useState(false);
   const [gpuData, setGpuData] = useState(gpu);
