@@ -1,7 +1,14 @@
 import Gpu from "./Gpu";
 import { useEffect } from "react";
 
-export default function GpuList({ paginatedGpus, handleInfiniteScrolling }) {
+export default function GpuList({
+  paginatedGpus,
+  handleInfiniteScrolling,
+  paginationMode,
+  currentIndex,
+  totalPages,
+  handleNextGpuPage,
+}) {
   // Listener to detect if the user has scrolled to the bottom, to load the next batch of cards
   useEffect(() => {
     const onscroll = () => {
@@ -22,6 +29,12 @@ export default function GpuList({ paginatedGpus, handleInfiniteScrolling }) {
       {paginatedGpus.map((gpu) => {
         return <Gpu key={gpu._id} gpu={gpu} />;
       })}
+
+      {paginationMode === "incremental" && currentIndex < totalPages && (
+        <button id="load-more-button" onClick={() => handleNextGpuPage()}>
+          Load more
+        </button>
+      )}
 
       <button id="back-to-top-button" onClick={() => scrollToIndex()}>
         Back to top
