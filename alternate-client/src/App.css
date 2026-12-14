@@ -65,7 +65,12 @@
   border: 1px solid #ccc;
   border-radius: 8px;
   padding: 1rem;
-  background-color: rgba(0, 0, 0, 0.85); /* Optional: dark background for contrast */
+  background-color: rgba(
+    0,
+    0,
+    0,
+    0.85
+  ); /* Optional: dark background for contrast */
 
   @media only screen and (hover: none) and (pointer: coarse) {
     max-width: 90%; /* Ensures labels take full width */
@@ -76,7 +81,12 @@
 .gpu-table td,
 .gpu-table th {
   color: white;
-  border-color: rgba(68, 68, 68, 0.25); /* Optional: adjust border for dark mode */
+  border-color: rgba(
+    68,
+    68,
+    68,
+    0.25
+  ); /* Optional: adjust border for dark mode */
 }
 
 .main-table-header {
@@ -120,12 +130,24 @@ button {
 }
 
 button:hover {
-  background-color: #202020;
+  background-color: #303030;
+  cursor: pointer;
 }
 
 button:active {
-  background-color: #303030;
+  background-color: #404040;
   color: gray;
+}
+
+#load-more-button,
+#back-to-top-button {
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 1rem;
+}
+
+#load-more-button {
+  margin-bottom: 1.5rem;
 }
 
 .nvidia thead th,
