@@ -1,9 +1,24 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import GpuTable from "./GpuTable/GpuTable";
 import GpuContext from "../GpuContext";
 
-export default function GpuList({ handleNextGpuPage, totalPages }) {
-  const { paginatedGpus, currentIndex, searchTerm } = useContext(GpuContext);
+export default function GpuList({ handleScroll }) {
+  const { paginatedGpus, searchTerm } = useContext(GpuContext);
+
+  // Listener to detect if the user has scrolled to the bottom, to load the next batch of cards
+  useEffect(() => {
+    const onscroll = () => {
+      const scrolledTo = Math.round(window.scrollY + window.innerHeight);
+      const totalHeight = document.documentElement.scrollHeight;
+      if (scrolledTo >= totalHeight - 2) handleScroll(); // small buffer for mobile rounding
+    };
+    window.addEventListener("scroll", onscroll);
+
+    // Clears the event listener
+    return () => {
+      window.removeEventListener("scroll", onscroll);
+    };
+  }, [handleScroll]);
 
   // No search results message
   if (searchTerm && paginatedGpus.length === 0) {
@@ -16,12 +31,6 @@ export default function GpuList({ handleNextGpuPage, totalPages }) {
         return <GpuTable gpu={gpu} key={gpu._id} />;
       })}
 
-      {currentIndex < totalPages && (
-        <button id="load-more-button" onClick={() => handleNextGpuPage()}>
-          Load more
-        </button>
-      )}
-
       <button id="back-to-top-button" onClick={() => scrollToIndex()}>
         Back to top
       </button>
@@ -29,6 +38,7 @@ export default function GpuList({ handleNextGpuPage, totalPages }) {
   );
 }
 
+// Handles scrolling to the top of the page, when clicking on "Back to top"
 function scrollToIndex() {
   const element = document.getElementById("title-header");
   if (element) {

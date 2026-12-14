@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 // GraphQL dependencies
 import { ALL_GPUS } from "./graphql/queries";
@@ -12,7 +12,7 @@ import SearchBar from "./components/SearchBar";
 import GpuContext from "./GpuContext";
 
 // CSS styles
-import "./App.css";
+import "./styles/App.css";
 
 export default function App() {
   const { data, loading, error } = useQuery(ALL_GPUS);
@@ -32,6 +32,7 @@ export default function App() {
     }
   }, [data?.allGpus]);
 
+  // Handles filtering the list based on a user search term
   useEffect(() => {
     // Resets the current index to the first page
     setCurrentIndex(1);
@@ -61,16 +62,23 @@ export default function App() {
     }
   }, [searchTerm, gpus]);
 
-  // Handles the incremental pagination
-  function handleNextGpuPage() {
-    // If there is a search term available, go to the next page of the search results instead
-    searchTerm
-      ? setPaginatedGpus(filteredGpus.slice(0, (currentIndex + 1) * 8))
-      : setPaginatedGpus(gpus.slice(0, (currentIndex + 1) * 8));
+  // Handles the infinite scrolling
+  const handleScroll = useCallback(() => { // Prevents unnecessary event-listener registrations on every re-render
+    // Calculate the total number of pages to define the final batch of data to be displayed
+    const totalPages = searchTerm
+      ? Math.ceil(filteredGpus.length / 8)
+      : Math.ceil(gpus.length / 8);
 
-    // Keeps the current index value synchronized
-    setCurrentIndex(currentIndex + 1);
-  }
+    if (currentIndex < totalPages) {
+      // If there is a search term available, go to the next page of the search results instead
+      searchTerm
+        ? setPaginatedGpus(filteredGpus.slice(0, (currentIndex + 1) * 8))
+        : setPaginatedGpus(gpus.slice(0, (currentIndex + 1) * 8));
+
+      // Keeps the current index state value synchronized
+      setCurrentIndex(currentIndex + 1);
+    }
+  }, [currentIndex, filteredGpus, gpus, searchTerm]);
 
   // Loading message while the data is being fetch
   if (loading) {
@@ -109,12 +117,7 @@ export default function App() {
               <SearchBar />
 
               <GpuList
-                handleNextGpuPage={handleNextGpuPage}
-                totalPages={
-                  searchTerm
-                    ? Math.ceil(filteredGpus.length / 8)
-                    : Math.ceil(gpus.length / 8)
-                }
+                handleScroll={handleScroll}
               />
             </>
           )}
