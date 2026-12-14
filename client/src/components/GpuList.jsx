@@ -2,7 +2,7 @@ import { useContext, useEffect } from "react";
 import GpuTable from "./GpuTable/GpuTable";
 import GpuContext from "../GpuContext";
 
-export default function GpuList({ handleScroll }) {
+export default function GpuList({ handleInfiniteScrolling }) {
   const { paginatedGpus, searchTerm } = useContext(GpuContext);
 
   // Listener to detect if the user has scrolled to the bottom, to load the next batch of cards
@@ -10,7 +10,7 @@ export default function GpuList({ handleScroll }) {
     const onscroll = () => {
       const scrolledTo = Math.round(window.scrollY + window.innerHeight);
       const totalHeight = document.documentElement.scrollHeight;
-      if (scrolledTo >= totalHeight - 2) handleScroll(); // small buffer for mobile rounding
+      if (scrolledTo >= totalHeight - 2) handleInfiniteScrolling(); // small buffer for mobile rounding
     };
     window.addEventListener("scroll", onscroll);
 
@@ -18,7 +18,7 @@ export default function GpuList({ handleScroll }) {
     return () => {
       window.removeEventListener("scroll", onscroll);
     };
-  }, [handleScroll]);
+  }, [handleInfiniteScrolling]);
 
   // No search results message
   if (searchTerm && paginatedGpus.length === 0) {
@@ -30,7 +30,7 @@ export default function GpuList({ handleScroll }) {
       {paginatedGpus.map((gpu) => {
         return <GpuTable gpu={gpu} key={gpu._id} />;
       })}
-
+      
       <button id="back-to-top-button" onClick={() => scrollToIndex()}>
         Back to top
       </button>
