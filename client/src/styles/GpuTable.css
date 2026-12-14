@@ -1,0 +1,94 @@
+.tables {
+  display: flex;
+  justify-content: center;
+  gap: 0; /* Space between tables */
+
+  @media only screen and (hover: none) and (pointer: coarse) and (max-width: 700px) {
+    flex-direction: column;
+    max-width: 100%;
+  }
+}
+
+.table-main-header {
+  background-color: black;
+  padding: 0.2rem;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+.container h2 {
+  border: 3px solid #303030;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+table {
+  max-width: 100%;
+  border: 3px solid #303030;
+  table-layout: fixed;
+
+  @media only screen and (hover: none) and (pointer: coarse) and (max-width: 700px) {
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+}
+
+th,
+td {
+  border: 2px solid #303030;
+  padding: 0.75rem;
+}
+
+th {
+  background-color: #181818;
+  font-weight: normal;
+}
+
+td {
+  background-color: black;
+  font-weight: bold;
+}
+
+.table-main-header {
+  font-size: 1.1rem;
+}
+
+.nvidia thead tr th,
+.amd thead tr th,
+.intel thead tr th,
+.generic tr th {
+  background-color: black;
+  font-weight: bold;
+}
+
+.table-main-header .nvidia,
+.nvidia td {
+  color: #76b900;
+}
+
+.table-main-header .amd,
+.amd td {
+  color: red;
+}
+
+.table-main-header .intel,
+.intel td {
+  color: #0068b5;
+}
+
+.reset-button,
+.cancel-button {
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+.edit-mode-input-field {
+  width: 80%;
+  max-width: 150px;
+  padding: 0.25rem;
+  font: inherit;
+}

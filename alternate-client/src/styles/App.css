@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "digital-dreamers";
+  src: url("../fonts/DigitalDreamers-jy99.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+#root {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  font-family: "digital-dreamers", "sans-serif";
+  font-size: 0.8rem;
+
+  @media only screen and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+    width: 550px;
+  }
+
+  @media only screen and (hover: none) and (pointer: coarse) {
+    padding: 1rem;
+  }
+}
+
+.swap-ui-link {
+  border: 1px solid #303030;
+  border-radius: 1rem;
+  padding: 0.5rem;
+  text-decoration: none;
+  font-size: 0.75rem;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+#title-header {
+  text-decoration: underline;
+  font-weight: bold;
+  font-size: 3rem;
+  border: 3px solid gray;
+  padding: 1rem;
+  max-width: 550px;
+  margin: 1rem auto;
+  border-radius: 1rem;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+button {
+  background-color: black;
+  border: 1px solid gray;
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+}
+
+button:hover {
+  background-color: #303030;
+  cursor: pointer;
+}
+
+button:active {
+  background-color: #404040;
+  color: gray;
+}
+
+#switch-pagination-mode-button {
+  min-width: 200px;
+  max-width: 400px;
+  margin: 1rem auto;
+  border-radius: 1rem;
+}
+
+#load-more-button,
+#back-to-top-button {
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 1rem;
+}
+
+#load-more-button {
+  margin-bottom: 1.5rem;
+}

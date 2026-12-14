@@ -1,0 +1,12 @@
+#search-bar {
+  font-family: inherit;
+  font-size: large;
+  padding: 1rem;
+  margin: 2rem auto;
+  width: 300px;
+  max-width: 80%;
+  border-radius: 1rem;
+  border: 3px solid white;
+  border-style: inset;
+  background-color: rgba(0, 0, 0, 0.75);
+}

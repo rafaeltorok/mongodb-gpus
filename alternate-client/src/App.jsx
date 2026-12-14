@@ -1,15 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 // GraphQL dependencies
 import { useQuery } from "@apollo/client";
 import { GET_GPUS } from "./graphql/queries";
 
 // Components
-import Gpu from "./components/Gpu";
+import GpuList from "./components/GpuList";
 import SearchBar from "./components/SearchBar";
 
 // CSS styles
-import "./App.css";
+import "./styles/App.css";
 
 export default function App() {
   const { loading, error, data } = useQuery(GET_GPUS);
@@ -18,6 +18,7 @@ export default function App() {
   const [paginatedGpus, setPaginatedGpus] = useState([]);
   const [filteredGpus, setFilteredGpus] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(1);
+  const [paginationMode, setPaginationMode] = useState("incremental");
 
   // Sets the initial list of available GPUs
   useEffect(() => {
@@ -58,15 +59,51 @@ export default function App() {
     }
   }, [searchTerm, gpus]);
 
+  // Handles the infinite scrolling
+  const handleInfiniteScrolling = useCallback(() => {
+    // useCallback - Prevents unnecessary event-listener registrations on every re-render
+    if (paginationMode === "infinite") {
+      // Calculate the total number of pages to define the final batch of data to be displayed
+      const totalPages = searchTerm
+        ? Math.ceil(filteredGpus.length / 8)
+        : Math.ceil(gpus.length / 8);
+
+      if (currentIndex < totalPages) {
+        // If there is a search term available, go to the next page of the search results instead
+        searchTerm
+          ? setPaginatedGpus(filteredGpus.slice(0, (currentIndex + 1) * 8))
+          : setPaginatedGpus(gpus.slice(0, (currentIndex + 1) * 8));
+
+        // Keeps the current index state value synchronized
+        setCurrentIndex(currentIndex + 1);
+      }
+    }
+  }, [currentIndex, filteredGpus, gpus, searchTerm, paginationMode]);
+
   // Handles the incremental pagination
   function handleNextGpuPage() {
-    // If there is a search term available, go to the next page of the search results instead
-    searchTerm
-      ? setPaginatedGpus(filteredGpus.slice(0, (currentIndex + 1) * 8))
-      : setPaginatedGpus(gpus.slice(0, (currentIndex + 1) * 8));
+    if (paginationMode === "incremental") {
+      // If there is a search term available, go to the next page of the search results instead
+      searchTerm
+        ? setPaginatedGpus(filteredGpus.slice(0, (currentIndex + 1) * 8))
+        : setPaginatedGpus(gpus.slice(0, (currentIndex + 1) * 8));
 
-    // Keeps the current index value synchronized
-    setCurrentIndex(currentIndex + 1);
+      // Keeps the current index value synchronized
+      setCurrentIndex(currentIndex + 1);
+    }
+  }
+
+  // Handles switching the list mode into either Incremental or Infinite scrolling
+  function handlePaginationModeSwitch() {
+    paginationMode === "incremental"
+      ? setPaginationMode("infinite")
+      : setPaginationMode("incremental");
+
+    // Reset to the first batch of data when switching through modes
+    setCurrentIndex(1);
+    searchTerm
+      ? setPaginatedGpus(filteredGpus.slice(0, 8))
+      : setPaginatedGpus(gpus.slice(0, 8));
   }
 
   // Loading message while the data is being fetch
@@ -78,10 +115,6 @@ export default function App() {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
-
-  const totalPages = searchTerm
-    ? Math.ceil(filteredGpus.length / 8)
-    : Math.ceil(gpus.length / 8);
 
   return (
     <main>
@@ -100,38 +133,35 @@ export default function App() {
           <>
             <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
+            <button
+              id="switch-pagination-mode-button"
+              onClick={() => handlePaginationModeSwitch()}
+            >
+              {paginationMode === "incremental" &&
+                "Switch to Infinite scrolling"}
+              {paginationMode === "infinite" &&
+                "Switch to Incremental pagination"}
+            </button>
+
             {searchTerm && paginatedGpus.length === 0 ? (
               <h2>No GPUs were found</h2>
             ) : (
-              <>
-                {paginatedGpus.map((gpu) => {
-                  return <Gpu key={gpu._id} gpu={gpu} />;
-                })}
-
-                {currentIndex < totalPages && (
-                  <button
-                    id="load-more-button"
-                    onClick={() => handleNextGpuPage()}
-                  >
-                    Load more
-                  </button>
-                )}
-
-                <button id="back-to-top-button" onClick={() => scrollToIndex()}>
-                  Back to top
-                </button>
-              </>
+              <GpuList
+                paginatedGpus={paginatedGpus}
+                handleInfiniteScrolling={handleInfiniteScrolling}
+                handleNextGpuPage={handleNextGpuPage}
+                paginationMode={paginationMode}
+                currentIndex={currentIndex}
+                totalPages={
+                  searchTerm
+                    ? Math.ceil(filteredGpus.length / 8)
+                    : Math.ceil(gpus.length / 8)
+                }
+              />
             )}
           </>
         )}
       </section>
     </main>
   );
-}
-
-function scrollToIndex() {
-  const element = document.getElementById("title-header");
-  if (element) {
-    element.scrollIntoView({ behavior: "smooth" });
-  }
 }
