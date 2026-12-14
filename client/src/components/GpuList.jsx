@@ -30,7 +30,7 @@ export default function GpuList({ handleInfiniteScrolling }) {
       {paginatedGpus.map((gpu) => {
         return <GpuTable gpu={gpu} key={gpu._id} />;
       })}
-      
+
       <button id="back-to-top-button" onClick={() => scrollToIndex()}>
         Back to top
       </button>

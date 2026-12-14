@@ -63,7 +63,8 @@ export default function App() {
   }, [searchTerm, gpus]);
 
   // Handles the infinite scrolling
-  const handleInfiniteScrolling = useCallback(() => { // Prevents unnecessary event-listener registrations on every re-render
+  const handleInfiniteScrolling = useCallback(() => {
+    // useCallback - Prevents unnecessary event-listener registrations on every re-render
     // Calculate the total number of pages to define the final batch of data to be displayed
     const totalPages = searchTerm
       ? Math.ceil(filteredGpus.length / 8)
@@ -116,9 +117,7 @@ export default function App() {
             <>
               <SearchBar />
 
-              <GpuList
-                handleInfiniteScrolling={handleInfiniteScrolling}
-              />
+              <GpuList handleInfiniteScrolling={handleInfiniteScrolling} />
             </>
           )}
         </section>
