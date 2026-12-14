@@ -2,8 +2,13 @@ import { useContext, useEffect } from "react";
 import GpuTable from "./GpuTable/GpuTable";
 import GpuContext from "../GpuContext";
 
-export default function GpuList({ handleInfiniteScrolling, handleNextGpuPage, totalPages }) {
-  const { paginatedGpus, searchTerm, currentIndex, paginationMode } = useContext(GpuContext);
+export default function GpuList({
+  handleInfiniteScrolling,
+  handleNextGpuPage,
+  totalPages,
+}) {
+  const { paginatedGpus, searchTerm, currentIndex, paginationMode } =
+    useContext(GpuContext);
 
   // Listener to detect if the user has scrolled to the bottom, to load the next batch of cards
   useEffect(() => {

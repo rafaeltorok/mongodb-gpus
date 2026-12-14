@@ -151,8 +151,10 @@ export default function App() {
                 id="switch-pagination-mode-button"
                 onClick={() => handlePaginationModeSwitch()}
               >
-                {paginationMode === "incremental" && "Switch to Infinite scrolling"}
-                {paginationMode === "infinite" && "Switch to Incremental pagination"}
+                {paginationMode === "incremental" &&
+                  "Switch to Infinite scrolling"}
+                {paginationMode === "infinite" &&
+                  "Switch to Incremental pagination"}
               </button>
 
               <GpuList
