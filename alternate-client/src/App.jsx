@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 // GraphQL dependencies
 import { useQuery } from "@apollo/client";
 import { GET_GPUS } from "./graphql/queries";
 
 // Components
-import Gpu from "./components/Gpu";
+import GpuList from "./components/GpuList";
 import SearchBar from "./components/SearchBar";
 
 // CSS styles
@@ -58,16 +58,23 @@ export default function App() {
     }
   }, [searchTerm, gpus]);
 
-  // Handles the incremental pagination
-  function handleNextGpuPage() {
-    // If there is a search term available, go to the next page of the search results instead
-    searchTerm
-      ? setPaginatedGpus(filteredGpus.slice(0, (currentIndex + 1) * 8))
-      : setPaginatedGpus(gpus.slice(0, (currentIndex + 1) * 8));
+  // Handles the infinite scrolling
+  const handleInfiniteScrolling = useCallback(() => { // Prevents unnecessary event-listener registrations on every re-render
+    // Calculate the total number of pages to define the final batch of data to be displayed
+    const totalPages = searchTerm
+      ? Math.ceil(filteredGpus.length / 8)
+      : Math.ceil(gpus.length / 8);
 
-    // Keeps the current index value synchronized
-    setCurrentIndex(currentIndex + 1);
-  }
+    if (currentIndex < totalPages) {
+      // If there is a search term available, go to the next page of the search results instead
+      searchTerm
+        ? setPaginatedGpus(filteredGpus.slice(0, (currentIndex + 1) * 8))
+        : setPaginatedGpus(gpus.slice(0, (currentIndex + 1) * 8));
+
+      // Keeps the current index state value synchronized
+      setCurrentIndex(currentIndex + 1);
+    }
+  }, [currentIndex, filteredGpus, gpus, searchTerm]);
 
   // Loading message while the data is being fetch
   if (loading) {
@@ -78,10 +85,6 @@ export default function App() {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
-
-  const totalPages = searchTerm
-    ? Math.ceil(filteredGpus.length / 8)
-    : Math.ceil(gpus.length / 8);
 
   return (
     <main>
@@ -103,35 +106,14 @@ export default function App() {
             {searchTerm && paginatedGpus.length === 0 ? (
               <h2>No GPUs were found</h2>
             ) : (
-              <>
-                {paginatedGpus.map((gpu) => {
-                  return <Gpu key={gpu._id} gpu={gpu} />;
-                })}
-
-                {currentIndex < totalPages && (
-                  <button
-                    id="load-more-button"
-                    onClick={() => handleNextGpuPage()}
-                  >
-                    Load more
-                  </button>
-                )}
-
-                <button id="back-to-top-button" onClick={() => scrollToIndex()}>
-                  Back to top
-                </button>
-              </>
+              <GpuList
+                paginatedGpus={paginatedGpus}
+                handleInfiniteScrolling={handleInfiniteScrolling}
+              />
             )}
           </>
         )}
       </section>
     </main>
   );
-}
-
-function scrollToIndex() {
-  const element = document.getElementById("title-header");
-  if (element) {
-    element.scrollIntoView({ behavior: "smooth" });
-  }
 }
