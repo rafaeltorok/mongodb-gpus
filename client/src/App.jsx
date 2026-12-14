@@ -74,7 +74,7 @@ export default function App() {
 
   // Loading message while the data is being fetch
   if (loading) {
-    return <div>loading...</div>;
+    return <div>Loading data, please wait...</div>;
   }
 
   // API error message
